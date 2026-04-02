@@ -1,0 +1,33 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = "../build"
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+
+// Enable BuildConfig for all Android subprojects (required for AGP 8.x with cloud_firestore)
+subprojects {
+    plugins.withId("com.android.library") {
+        android {
+            buildFeatures {
+                buildConfig true
+            }
+        }
+    }
+    plugins.withId("com.android.application") {
+        android {
+            buildFeatures {
+                buildConfig true
+            }
+        }
+    }
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.layout.buildDirectory
+}
